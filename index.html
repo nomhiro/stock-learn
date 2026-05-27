@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中長期株式投資 ─ 学習ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-elev: #ffffff;
+    --bg-sidebar: #f4f3ee;
+    --bg-code: #f0efe8;
+    --text: #2a2a28;
+    --text-muted: #6b6a64;
+    --text-faint: #9c9b95;
+    --border: #e0ded5;
+    --border-strong: #c8c5b8;
+    --accent: #8b3a2e;
+    --accent-soft: #d4a89b;
+    --gold: #b08940;
+    --green: #5a7a3c;
+    --red: #a83232;
+    --blue: #3a5878;
+    --serif: 'Noto Serif JP', 'Yu Mincho', 'YuMincho', serif;
+    --sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 32px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    font-size: 13px;
+  }
+
+  .sidebar-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--accent);
+  }
+
+  .sidebar-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 16px;
+  }
+
+  .toc-group { margin-bottom: 20px; }
+  .toc-group-title {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-group-num {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0 0 0 30px; }
+  .toc-list li { margin: 4px 0; }
+  .toc-list a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    padding-left: 8px;
+    display: block;
+    transition: all 0.15s;
+    font-size: 12.5px;
+  }
+  .toc-list a:hover {
+    color: var(--accent);
+    border-left-color: var(--accent-soft);
+  }
+
+  /* Main */
+  .main {
+    padding: 60px 80px 120px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 60px 0 80px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+  .hero-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 20px;
+    color: var(--text);
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+  .hero-meta {
+    margin-top: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  /* Typography */
+  h2.phase-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    margin: 100px 0 8px;
+    padding-top: 24px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .phase-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  h3.section-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    margin: 56px 0 16px;
+    padding-left: 16px;
+    border-left: 4px solid var(--accent);
+    line-height: 1.4;
+  }
+
+  h4.subsection-title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    margin: 32px 0 12px;
+    color: var(--text);
+  }
+
+  h5 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    color: var(--accent);
+  }
+
+  p { margin: 0 0 16px; }
+
+  /* Inline emphasis */
+  strong { font-weight: 700; color: var(--text); }
+  em {
+    font-style: normal;
+    background: linear-gradient(transparent 60%, rgba(176, 137, 64, 0.25) 60%);
+    padding: 0 2px;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--bg-code);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--accent);
+  }
+
+  /* Quotes */
+  blockquote {
+    margin: 24px 0;
+    padding: 20px 28px;
+    background: var(--bg-elev);
+    border-left: 4px solid var(--gold);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text);
+    border-radius: 0 4px 4px 0;
+  }
+  blockquote .attribution {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: normal;
+  }
+  blockquote .attribution::before { content: "─ "; }
+
+  /* Lists */
+  ul, ol { padding-left: 24px; margin: 0 0 16px; }
+  li { margin: 6px 0; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+  }
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-sidebar);
+    font-weight: 700;
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    border-bottom: 2px solid var(--border-strong);
+  }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { font-family: var(--mono); text-align: right; }
+
+  /* Callouts */
+  .callout {
+    margin: 28px 0;
+    padding: 20px 24px;
+    border-radius: 4px;
+    border-left: 4px solid var(--accent);
+    background: var(--bg-elev);
+  }
+  .callout-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent);
+    margin: 0 0 8px;
+    letter-spacing: 0.05em;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .callout.principle { border-left-color: var(--gold); background: #fdf9ee; }
+  .callout.principle .callout-title { color: var(--gold); }
+
+  .callout.warning { border-left-color: var(--red); background: #fbf0ee; }
+  .callout.warning .callout-title { color: var(--red); }
+
+  .callout.success { border-left-color: var(--green); background: #f1f4ea; }
+  .callout.success .callout-title { color: var(--green); }
+
+  .callout.info { border-left-color: var(--blue); background: #eef2f7; }
+  .callout.info .callout-title { color: var(--blue); }
+
+  /* Insight cards */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .insight-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .insight-card-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .insight-card-value {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .insight-card-note {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Formula */
+  .formula {
+    display: block;
+    background: var(--bg-code);
+    padding: 16px 24px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 14px;
+    margin: 16px 0;
+    color: var(--accent);
+    border-left: 3px solid var(--accent-soft);
+  }
+
+  /* Checklist */
+  .checklist {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 2;
+  }
+  .checklist-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+  .checklist-item::before {
+    content: "□";
+    margin-right: 10px;
+    color: var(--text-muted);
+  }
+
+  /* Drop cap for phase intros */
+  .lead {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text);
+    margin: 0 0 32px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--serif);
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row .label { color: var(--text-muted); }
+  .stat-row .value { font-weight: 500; }
+
+  /* Footer */
+  .footer {
+    margin-top: 120px;
+    padding-top: 40px;
+    border-top: 2px solid var(--border-strong);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+  }
+  .footer p { margin: 4px 0; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; }
+    .main { padding: 40px 24px 80px; }
+    .hero h1 { font-size: 32px; }
+  }
+
+  /* Highlight section anchor */
+  section[id] { scroll-margin-top: 20px; }
+
+  /* Two column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 24px 0;
+  }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Numbered principle */
+  .principle-list {
+    counter-reset: principle;
+    list-style: none;
+    padding-left: 0;
+  }
+  .principle-list li {
+    counter-increment: principle;
+    padding: 16px 0 16px 60px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .principle-list li:last-child { border-bottom: none; }
+  .principle-list li::before {
+    content: counter(principle, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar">
+  <div class="sidebar-title">中長期株式投資</div>
+  <div class="sidebar-subtitle">学習ガイド &amp; 実戦マニュアル</div>
+
+  <div class="toc-group">
+    <div class="toc-group-title"><span class="toc-group-num">1</span>土台</div>
+    <ul class="toc-list">
+      <li><a href="#p1-1">中長期投資とは何か</a></li>
+      <li><a href="#p1-2">リスクとリターン</a></li>
+      <li><a href="#p1-3">ポートフォリオ理論</a></li>
+      <li><a href="#p1-4">投資方針(IPS)</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title"><span class="toc-group-num">2</span>企業を読む</div>
+    <ul class="toc-list">
+      <li><a href="#p2-1">財務三表</a></li>
+      <li><a href="#p2-2">主要指標</a></li>
+      <li><a href="#p2-3">競争優位性(Moat)</a></li>
+      <li><a href="#p2-4">バリュエーション</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title"><span class="toc-group-num">3</span>4つのスタイル</div>
+    <ul class="toc-list">
+      <li><a href="#p3-1">バリュー投資</a></li>
+      <li><a href="#p3-2">グロース投資</a></li>
+      <li><a href="#p3-3">インカム投資</a></li>
+      <li><a href="#p3-4">インデックス投資</a></li>
+      <li><a href="#p3-5">統合戦略</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title"><span class="toc-group-num">4</span>実戦</div>
+    <ul class="toc-list">
+      <li><a href="#p4-1">テクニカル基礎</a></li>
+      <li><a href="#p4-2">売買のルール</a></li>
+      <li><a href="#p4-3">メンタルと認知バイアス</a></li>
+      <li><a href="#p4-4">ポートフォリオ運用</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title"><span class="toc-group-num">★</span>付録</div>
+    <ul class="toc-list">
+      <li><a href="#appendix-ips">IPS完成版</a></li>
+      <li><a href="#appendix-simulation">資産シミュレーション</a></li>
+      <li><a href="#appendix-glossary">用語集</a></li>
+    </ul>
+  </div>
+</aside>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kicker">A COMPREHENSIVE GUIDE</div>
+  <h1>中長期株式投資<br>学習ガイド</h1>
+  <p class="hero-sub">
+    複利の力を時間に味方につけ、20年後の自分に「あの時の判断は正しかった」と言わせるための、4つのPhaseで構成された体系的な学習資料。
+  </p>
+  <div class="hero-meta">Built from a coaching conversation · 2026</div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="intro">
+  <p class="lead">
+    このガイドは、中長期株式投資を「ゼロから自分の戦略を持つ」レベルまで導くための、対話形式の学習を体系化したものです。哲学・分析・スタイル・実戦の4段階で、知識だけでなく「実際に20年続けられる仕組み」までを扱います。
+  </p>
+
+  <h3 class="section-title" style="margin-top: 32px;">学習ロードマップの全体像</h3>
+
+  <table>
+    <thead>
+      <tr><th style="width: 60px;">Phase</th><th>テーマ</th><th>主な内容</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>投資哲学と土台</td>
+        <td>中長期投資の本質、リスク管理、ポートフォリオ理論、IPS策定</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>ファンダメンタルズ分析</td>
+        <td>財務三表、主要指標、Moat（競争優位性）、バリュエーション</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>4つの投資スタイル</td>
+        <td>バリュー、グロース、インカム、インデックスの使い分け</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>実戦と運用</td>
+        <td>テクニカル、売買ルール、メンタル管理、ポートフォリオ運用</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="section-title">学習を貫く5つの核心原則</h3>
+
+  <ol class="principle-list">
+    <li>
+      <strong>複利が時間を味方につける</strong>。年7%の運用を30年続けると約7.6倍になる。短期売買は税金と手数料で複利を削り続ける。
+    </li>
+    <li>
+      <strong>リスクは「危険」ではなく「ばらつき」</strong>。保有期間が長いほどリターンは平均に収束する。期間がリスク許容度を決める。
+    </li>
+    <li>
+      <strong>「複数シナリオで負けない」企業を選ぶ</strong>。一つのシナリオに賭ける投資は、長期で続けるほどどこかで外す。
+    </li>
+    <li>
+      <strong>「優良企業」と「優良な投資先」は違う</strong>。優良企業を高値で買うと、優良な投資先にならない。Wide Moat × 安全マージン。
+    </li>
+    <li>
+      <strong>触らないことが最強の戦略</strong>。長期投資は退屈。「何もしない」を積極的選択として認める訓練が必要。
+    </li>
+  </ol>
+</section>
+
+<!-- ========================================
+     PHASE 1
+======================================== -->
+<h2 class="phase-title" id="phase1">Phase 1 ─ 投資哲学と土台</h2>
+<div class="phase-meta">Foundation · 投資家としての世界観を作る</div>
+
+<p class="lead">
+  Phase 1のゴールは、相場が荒れた時にも揺るがない「自分の投資世界観」を作ることです。具体的な銘柄選びの前に、なぜ中長期投資が合理的なのか、リスクとは何か、自分はどこまで耐えられるのかを言語化します。
+</p>
+
+<!-- 1-1 -->
+<section id="p1-1">
+<h3 class="section-title">1-1　中長期投資とは何か</h3>
+
+<h4 class="subsection-title">短期トレードとの根本的な違い</h4>
+
+<p>
+  短期トレードは「<strong>価格の動き</strong>」で稼ぎます。誰かが高く買ってくれることに賭ける、いわゆる椅子取りゲーム。一方、中長期投資は「<strong>企業の成長と利益</strong>」で稼ぎます。あなたは企業のオーナーの一人になり、企業が稼いだ利益の分け前（配当＋株価上昇）を受け取る立場です。
+</p>
+
+<p>
+  この違いは決定的です。<em>短期は他人の心理を読むゲーム、中長期は企業の実力を見抜くゲーム</em>。必要なスキルも、見るべき情報も、メンタルの使い方も全く違います。
+</p>
+
+<h4 class="subsection-title">複利の力</h4>
+
+<p>
+  中長期投資の最大の武器は<strong>複利</strong>です。年7%のリターンを再投資し続けると、時間が長いほど指数関数的に効きます。
+</p>
+
+<div class="insight-grid">
+  <div class="insight-card">
+    <div class="insight-card-label">5年後</div>
+    <div class="insight-card-value">1.40 倍</div>
+    <div class="insight-card-note">年7%複利</div>
+  </div>
+  <div class="insight-card">
+    <div class="insight-card-label">10年後</div>
+    <div class="insight-card-value">1.97 倍</div>
+    <div class="insight-card-note">およそ2倍</div>
+  </div>
+  <div class="insight-card">
+    <div class="insight-card-label">20年後</div>
+    <div class="insight-card-value">3.87 倍</div>
+    <div class="insight-card-note">およそ4倍</div>
+  </div>
+  <div class="insight-card">
+    <div class="insight-card-label">30年後</div>
+    <div class="insight-card-value">7.61 倍</div>
+    <div class="insight-card-note">指数関数的成長</div>
+  </div>
+</div>
+
+<p>
+  これが「時間を味方につける」ということ。逆に言えば、<strong>短期トレードで頻繁に売買すると、税金と手数料が複利を削り続けます</strong>。これが中長期投資が有利な理論的根拠の一つです。
+</p>
+
+<h4 class="subsection-title">3〜5年と10年以上の使い分け</h4>
+<table>
+  <thead><tr><th>期間</th><th>役割</th><th>運用方針</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>10年以上（長期コア）</strong></td>
+      <td>複利を最大化する部分</td>
+      <td>インデックスや優良企業の長期保有。基本「ほぼ売らない」</td>
+    </tr>
+    <tr>
+      <td><strong>3〜5年（中期サテライト）</strong></td>
+      <td>超過リターンを狙う部分</td>
+      <td>割安株や成長テーマで利益を取り、シナリオが実現したら売却</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  この2階建てが、後で扱う「コア・サテライト戦略」の原型です。
+</p>
+</section>
+
+<!-- 1-2 -->
+<section id="p1-2">
+<h3 class="section-title">1-2　リスクとリターンの関係</h3>
+
+<p>
+  「リスク＝危険」ではなく、投資の世界では<strong>「リターンのばらつき」</strong>を意味します。これを数値で扱えるようになると、感覚論を卒業できます。
+</p>
+
+<h4 class="subsection-title">① 期待リターン</h4>
+<p>
+  過去の平均リターン、または将来予想されるリターンの平均値。代表的な目安（過去の長期実績、年率）：
+</p>
+
+<table>
+  <thead><tr><th>資産</th><th class="num">期待リターン</th></tr></thead>
+  <tbody>
+    <tr><td>米国株式</td><td class="num">約 7〜10 %</td></tr>
+    <tr><td>日本株式</td><td class="num">約 4〜6 %</td></tr>
+    <tr><td>先進国債券</td><td class="num">約 2〜4 %</td></tr>
+    <tr><td>現金</td><td class="num">約 0〜1 %</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warning">
+  <div class="callout-title">注意</div>
+  <p>これは「過去の平均」であって「未来の保証」ではありません。</p>
+</div>
+
+<h4 class="subsection-title">② 標準偏差（ボラティリティ）</h4>
+<p>
+  リターンの<strong>ばらつきの大きさ</strong>を示す数値。「平均からどれだけブレるか」。
+</p>
+<p>
+  例：期待リターン7%、標準偏差20%の資産は、統計的に約68%の確率で<code>-13%〜+27%</code>の範囲に収まり、約95%の確率で<code>-33%〜+47%</code>の範囲に収まる、という意味です。
+</p>
+
+<table>
+  <thead><tr><th>資産</th><th class="num">標準偏差</th></tr></thead>
+  <tbody>
+    <tr><td>米国株式</td><td class="num">約 15〜20 %</td></tr>
+    <tr><td>新興国株式</td><td class="num">約 25〜30 %</td></tr>
+    <tr><td>先進国債券</td><td class="num">約 5〜8 %</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">③ シャープレシオ</h4>
+<p>
+  「<strong>リスク1単位あたり、どれだけリターンを得られたか</strong>」を示す効率指標。
+</p>
+<code class="formula">シャープレシオ ＝ (リターン − 無リスク金利) ÷ 標準偏差</code>
+
+<p>
+  目安として0.5以上で良好、1.0超なら優秀とされます。投資信託やポートフォリオの優劣を比べる時の標準的な指標です。
+</p>
+
+<h4 class="subsection-title">④ 最大ドローダウン（MDD）</h4>
+<p>
+  <strong>過去のピークから、どこまで下落したか</strong>の最大幅。実戦で最も体感的に重要な指標です。
+</p>
+
+<table>
+  <thead><tr><th>資産</th><th>過去のMDD</th></tr></thead>
+  <tbody>
+    <tr><td>米国株式</td><td>リーマンショック時 約 -55%</td></tr>
+    <tr><td>日本株</td><td>バブル崩壊後 約 -80%（30年以上戻らず）</td></tr>
+    <tr><td>先進国債券</td><td>通常 -10% 以内</td></tr>
+  </tbody>
+</table>
+
+<p>
+  標準偏差は「日常の揺れ」、MDDは「最悪の谷」。<strong>「-50%の暴落に耐えられるか?」を事前に自問しておかないと、実際に起きた時に底値で売って退場することになります</strong>。
+</p>
+
+<h4 class="subsection-title">期間がリスク許容度を決める</h4>
+<p>
+  過去のデータ（米国株S&amp;P500）の保有期間別の最悪ケース：
+</p>
+
+<table>
+  <thead><tr><th>保有期間</th><th>最悪ケース（年率換算）</th></tr></thead>
+  <tbody>
+    <tr><td>1年</td><td>-40% 以上</td></tr>
+    <tr><td>3年</td><td>約 -15%</td></tr>
+    <tr><td>5年</td><td>約 -3%</td></tr>
+    <tr><td>15年以上</td><td>マイナスになった期間がほぼない</td></tr>
+  </tbody>
+</table>
+
+<p>
+  期間が長いほど「平均」に収束していく。短いと「運の幅」が広すぎる。
+</p>
+
+<div class="callout principle">
+  <div class="callout-title">原則</div>
+  <p><strong>「投資期間 ＝ リスク許容度」</strong>。これが株式投資の基本原則です。3年後に使うお金を100%株式に入れると、暴落で間に合わなくなる可能性があります。20年後のお金なら、暴落も通過点にできる。</p>
+</div>
+</section>
+
+<!-- 1-3 -->
+<section id="p1-3">
+<h3 class="section-title">1-3　ポートフォリオ理論の基礎</h3>
+
+<h4 class="subsection-title">分散投資の本質：「足し算」ではなく「打ち消し合い」</h4>
+
+<p>
+  まず直感に反する事実を一つ。「リスク20%の資産A」と「リスク20%の資産B」を半分ずつ持つと、ポートフォリオ全体のリスクは20%にはなりません。<strong>多くの場合、20%より小さくなる</strong>。リターンは平均されるだけなのに、リスクだけが下がる。これがポートフォリオ理論の魔法です。
+</p>
+
+<h4 class="subsection-title">カギは「相関」</h4>
+<p>
+  相関とは、2つの資産が<strong>同じ方向に動くか、逆方向に動くか</strong>を <code>-1</code>〜<code>+1</code> で示す数値です。
+</p>
+
+<table>
+  <thead><tr><th>相関</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td><strong>+1</strong></td><td>完全に同じ動き（例：日経平均とTOPIX）</td></tr>
+    <tr><td><strong>0</strong></td><td>無関係な動き（例：株式と金）</td></tr>
+    <tr><td><strong>-1</strong></td><td>完全に逆の動き（理論上の概念）</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead><tr><th>組み合わせ</th><th class="num">相関</th></tr></thead>
+  <tbody>
+    <tr><td>米国株 ↔ 日本株</td><td class="num">約 +0.6</td></tr>
+    <tr><td>株式 ↔ 先進国債券</td><td class="num">約 -0.2 〜 +0.2</td></tr>
+    <tr><td>株式 ↔ 金</td><td class="num">約 0</td></tr>
+    <tr><td>株式 ↔ REIT</td><td class="num">約 +0.5 〜 +0.7</td></tr>
+  </tbody>
+</table>
+
+<p>
+  <strong>相関が低い（または負の）資産を組み合わせるほど、分散効果が大きい</strong>。
+</p>
+
+<h4 class="subsection-title">なぜリスクが下がるのか</h4>
+<p>
+  資産AとBがそれぞれリターン7%・リスク20%だとします。
+</p>
+<table>
+  <thead><tr><th>相関</th><th>リターン</th><th class="num">ポートフォリオのリスク</th></tr></thead>
+  <tbody>
+    <tr><td>+1.0</td><td>7%</td><td class="num">20%（下がらない）</td></tr>
+    <tr><td>+0.5</td><td>7%</td><td class="num">約 17%</td></tr>
+    <tr><td>0</td><td>7%</td><td class="num">約 14%</td></tr>
+    <tr><td>-0.5</td><td>7%</td><td class="num">約 10%</td></tr>
+  </tbody>
+</table>
+
+<p>
+  リターンは7%のまま、リスクだけが下がっていく。これが<strong>「フリーランチ」</strong>と呼ばれる、投資の世界で唯一無料で得られる利益です。
+</p>
+
+<h4 class="subsection-title">アセットアロケーション</h4>
+
+<div class="callout">
+  <div class="callout-title">重要な事実</div>
+  <p><strong>長期リターンの約9割はアセットアロケーション（資産配分）で決まる</strong>という有名な研究があります。個別銘柄選びより、配分の方が遥かに重要です。</p>
+</div>
+
+<table>
+  <thead><tr><th>タイプ</th><th class="num">株式</th><th class="num">債券</th></tr></thead>
+  <tbody>
+    <tr><td>積極型（20〜40代、長期）</td><td class="num">80%</td><td class="num">20%</td></tr>
+    <tr><td>バランス型</td><td class="num">60%</td><td class="num">40%</td></tr>
+    <tr><td>保守型（退職前後）</td><td class="num">40%</td><td class="num">60%</td></tr>
+  </tbody>
+</table>
+
+<p>「<code>100 − 年齢 = 株式比率</code>」というシンプルな目安もよく使われます。30歳なら株70%、60歳なら株40%、というイメージ。</p>
+
+<h4 class="subsection-title">理論の限界</h4>
+
+<ol>
+  <li><strong>過去の相関は未来を保証しない</strong>：暴落時には相関が急上昇する（みんな一斉に下がる）</li>
+  <li><strong>正規分布を仮定している</strong>：実際のリターンは「テールが太い」（暴落の頻度が理論より多い）</li>
+  <li><strong>過去データに依存</strong>：過去30年の相関が次の30年も続くとは限らない</li>
+</ol>
+
+<p>
+  「理論通りやれば安全」ではなく、<em>「理論はベースの考え方、現実はそれより少し悪い」</em>と思っておく方が健全です。
+</p>
+</section>
+
+<!-- 1-4 -->
+<section id="p1-4">
+<h3 class="section-title">1-4　投資方針書(IPS)を作る</h3>
+
+<p>
+  Phase 1の総仕上げは<strong>IPS（Investment Policy Statement）</strong>の策定です。プロの投資家も使う、自分との契約書のようなもの。
+</p>
+
+<h4 class="subsection-title">なぜ必要か</h4>
+
+<p>
+  中長期投資の最大の敵は<em>市場の暴落ではなく、自分自身</em>です。
+</p>
+
+<ul>
+  <li>暴落時に怖くなって売る</li>
+  <li>急騰時に焦って買う</li>
+  <li>SNSで話題の銘柄に飛びつく</li>
+  <li>退屈になって短期売買を始める</li>
+</ul>
+
+<p>
+  これらは全て「過去の冷静な自分」が決めたルールから外れる行為。IPSは、感情的になった時に「<strong>最初の自分はこう決めていた</strong>」と思い出させる装置です。
+</p>
+
+<h4 class="subsection-title">IPSの構成要素</h4>
+
+<ol>
+  <li><strong>投資目的</strong>（具体的な金額・年齢、または方向性の言葉）</li>
+  <li><strong>投資期間</strong>（コア部分とサテライト部分）</li>
+  <li><strong>リスク許容度</strong>（最大ドローダウンの覚悟）</li>
+  <li><strong>アセットアロケーション</strong>（具体的な配分）</li>
+  <li><strong>売買ルール</strong>（積立・リバランス・売却の条件）</li>
+  <li><strong>やらないことリスト</strong>（短期トレード、レバレッジ等）</li>
+  <li><strong>見直しタイミング</strong>（四半期・年次・ライフイベント）</li>
+</ol>
+
+<p>
+  完成版IPSは<a href="#appendix-ips">付録：IPS完成版</a>に掲載しています。
+</p>
+</section>
+
+<!-- ========================================
+     PHASE 2
+======================================== -->
+<h2 class="phase-title" id="phase2">Phase 2 ─ 企業を読む</h2>
+<div class="phase-meta">Fundamental Analysis · 数字とロジックで企業を見る</div>
+
+<p class="lead">
+  Phase 2のゴールは、決算書とニュースから「この企業はどこへ向かうか」を判断できる目を作ることです。指標は過去を映し、Moatは未来を予測する。両方を扱います。
+</p>
+
+<!-- 2-1 -->
+<section id="p2-1">
+<h3 class="section-title">2-1　財務三表の読み方</h3>
+
+<p>
+  財務三表は企業の健康診断書。<strong>P/L（損益計算書）・B/S（貸借対照表）・C/F（キャッシュフロー計算書）</strong>の3つが、違う角度から企業を映し出します。
+</p>
+
+<table>
+  <thead><tr><th>表</th><th>何を表すか</th><th>例えるなら</th></tr></thead>
+  <tbody>
+    <tr><td><strong>P/L</strong></td><td>1年間でいくら稼いだか</td><td>その年の成績表</td></tr>
+    <tr><td><strong>B/S</strong></td><td>今いくら持っているか</td><td>資産の写真</td></tr>
+    <tr><td><strong>C/F</strong></td><td>現金がどう動いたか</td><td>お金の通帳</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">① P/L（損益計算書）：稼ぐ力</h4>
+
+<p>
+  売上から始まり、各種費用を引いて、最終的な利益が出る構造です。
+</p>
+
+<code class="formula">
+売上高             1,000  ← トップライン<br>
+ - 売上原価         -600<br>
+売上総利益          400   （粗利）<br>
+ - 販管費           -200<br>
+営業利益            200   ← 本業の利益<br>
+ + 営業外損益          10<br>
+経常利益            210   （日本基準）<br>
+ ± 特別損益           -10<br>
+ - 法人税            -60<br>
+当期純利益          140   ← ボトムライン
+</code>
+
+<h5>注目すべき4つの利益</h5>
+<ol>
+  <li><strong>売上総利益（粗利）</strong>：商品・サービスの基本的な収益力</li>
+  <li><strong>営業利益</strong>：本業でどれだけ稼ぐか（<em>最も重要</em>）</li>
+  <li><strong>経常利益</strong>：本業＋金融収益（日本基準のみ）</li>
+  <li><strong>当期純利益</strong>：最終的に株主に帰属する利益</li>
+</ol>
+
+<h5>業種ごとの営業利益率の感覚</h5>
+<table>
+  <thead><tr><th>業種</th><th class="num">標準的な営業利益率</th></tr></thead>
+  <tbody>
+    <tr><td>製造業</td><td class="num">5〜10%（15%超は優秀）</td></tr>
+    <tr><td>ソフトウェア</td><td class="num">20〜40%（50%超もあり）</td></tr>
+  </tbody>
+</table>
+
+<p>
+  トヨタの営業利益率は約10%、Microsoftは約45%。同じ「儲かっている」でも構造が全く違うことが見えます。
+</p>
+
+<h4 class="subsection-title">② B/S（貸借対照表）：体力と財務体質</h4>
+
+<p>
+  「今この瞬間の財産状況」のスナップショット。左右に分かれた表で、<strong>左右の合計が必ず一致</strong>します。
+</p>
+
+<code class="formula">資産 ＝ 負債 ＋ 純資産</code>
+
+<p>
+  これは「企業の財産（左）は、誰かから借りたお金（負債）と自分のお金（純資産）で買った」という意味。
+</p>
+
+<h5>注目すべき指標</h5>
+<table>
+  <thead><tr><th>指標</th><th>計算</th><th>目安</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>自己資本比率</td>
+      <td>純資産 ÷ 資産合計</td>
+      <td>40%以上で健全、20%未満は要注意</td>
+    </tr>
+    <tr>
+      <td>流動比率</td>
+      <td>流動資産 ÷ 流動負債</td>
+      <td>200%以上で余裕、100%未満は危険</td>
+    </tr>
+    <tr>
+      <td>有利子負債/EBITDA</td>
+      <td>借金 ÷ EBITDA</td>
+      <td>3倍以下で健全、5倍超は注意</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout warning">
+  <div class="callout-title">警告サイン</div>
+  <ul>
+    <li>利益剰余金がマイナス（過去の損失蓄積）</li>
+    <li>のれんが資産の大部分（M&amp;Aで膨らんだ可能性）</li>
+    <li>在庫や売掛金が売上の伸び以上に増えている（売れ残り・回収難）</li>
+  </ul>
+</div>
+
+<h4 class="subsection-title">③ C/F（キャッシュフロー計算書）：本物の現金</h4>
+
+<p>
+  P/Lの「利益」は会計上の数字。実際の現金とはズレることがあります。CFは「実際にいくら現金が動いたか」を見る表で、3つに分かれます。
+</p>
+
+<table>
+  <thead><tr><th>パターン</th><th>営業CF</th><th>投資CF</th><th>財務CF</th><th>解釈</th></tr></thead>
+  <tbody>
+    <tr><td><strong>優良</strong></td><td>+</td><td>-</td><td>-</td><td>本業で稼ぎ、投資し、借金返済・配当</td></tr>
+    <tr><td>成長期</td><td>+</td><td>-</td><td>+</td><td>借入で攻めの投資</td></tr>
+    <tr><td>要注意</td><td>-</td><td>-</td><td>+</td><td>本業赤字を借入で補填</td></tr>
+    <tr><td>撤退期</td><td>+</td><td>+</td><td>-</td><td>資産売却して借金返済</td></tr>
+  </tbody>
+</table>
+
+<h5>フリーキャッシュフロー（FCF）</h5>
+<code class="formula">FCF ＝ 営業CF − 投資CF（設備投資分）</code>
+
+<p>
+  「企業が自由に使える現金」。配当・自社株買い・新規投資・借金返済の原資。<strong>長期投資家が最も重視する指標の一つ</strong>です。FCFが安定的にプラスで成長している企業は、長期保有に向きます。
+</p>
+
+<h4 class="subsection-title">三表のつながりと、最も大事な原則</h4>
+
+<ul>
+  <li>P/Lの当期純利益 → B/Sの「利益剰余金」に積み上がる</li>
+  <li>P/Lの当期純利益 → C/Fの「営業CF」の出発点</li>
+  <li>B/Sの現金 → C/Fの最終的な現金残高と一致</li>
+</ul>
+
+<p>
+  慣れると「P/Lで営業利益が伸びてる、B/Sで在庫が膨らんでる、C/Fで営業CFが減ってる」を組み合わせて、<em>「売れてないのに無理に売上計上してるな」</em>みたいな読み方ができるようになります。
+</p>
+
+<div class="callout principle">
+  <div class="callout-title">中長期投資の鉄則</div>
+  <p><strong>利益は意見、キャッシュは事実</strong>。利益は会計処理の判断で操作できますが、現金は嘘をつけません。だから<code>営業CF &gt; 当期純利益</code>であり続ける企業は、利益の質が高いと言えます。</p>
+</div>
+
+<div class="callout warning">
+  <div class="callout-title">特に注意する組み合わせ</div>
+  <p>売上が10%しか伸びていないのに、<strong>在庫が30%増・売掛金が25%増</strong>のような状態は、「実態より売上を大きく見せている」サイン（運転資本の悪化）。P/Lだけ見ているとダマされる典型例。</p>
+</div>
+</section>
+
+<!-- 2-2 -->
+<section id="p2-2">
+<h3 class="section-title">2-2　主要指標の読み方</h3>
+
+<p>
+  各指標を「<strong>何を測るか・目安・罠</strong>」の3点で押さえます。
+</p>
+
+<h4 class="subsection-title">① PER（株価収益率）</h4>
+<code class="formula">PER ＝ 株価 ÷ 1株あたり純利益（EPS）</code>
+<p>「この企業を買うのに、利益の何年分払うか」</p>
+
+<table>
+  <thead><tr><th class="num">PER</th><th>解釈</th></tr></thead>
+  <tbody>
+    <tr><td class="num">5〜10倍</td><td>割安、または成長期待が低い</td></tr>
+    <tr><td class="num">10〜15倍</td><td>標準（日本株の平均的水準）</td></tr>
+    <tr><td class="num">15〜20倍</td><td>やや割高、または成長企業</td></tr>
+    <tr><td class="num">20〜30倍</td><td>高成長期待</td></tr>
+    <tr><td class="num">30倍超</td><td>投機的、または超高成長</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warning">
+  <div class="callout-title">PERの罠</div>
+  <ul>
+    <li>赤字企業ではPERが計算できない</li>
+    <li>特別利益で利益が膨らんだ年はPERが下がって見える（割安に見えるが幻）</li>
+    <li>景気敏感株（鉄鋼・化学等）は好況期にPERが低く、不況期に高くなる（直感と逆）</li>
+    <li><strong>低PER＝割安、ではない</strong>。市場が「成長しない」と評価している場合も多い（バリュートラップ）</li>
+  </ul>
+</div>
+
+<h4 class="subsection-title">② PBR（株価純資産倍率）</h4>
+<code class="formula">PBR ＝ 株価 ÷ 1株あたり純資産（BPS）</code>
+
+<table>
+  <thead><tr><th class="num">PBR</th><th>解釈</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1倍未満</td><td>解散価値以下、典型的なバリュー株</td></tr>
+    <tr><td class="num">1倍前後</td><td>標準</td></tr>
+    <tr><td class="num">2〜3倍</td><td>やや高い、または無形資産が豊富</td></tr>
+    <tr><td class="num">5倍超</td><td>高成長期待、ブランド力</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">③ ROE（自己資本利益率）</h4>
+<code class="formula">ROE ＝ 当期純利益 ÷ 純資産 × 100 (%)</code>
+<p>バフェットを含む長期投資家が<strong>最重要視する指標</strong>です。</p>
+
+<table>
+  <thead><tr><th class="num">ROE</th><th>解釈</th></tr></thead>
+  <tbody>
+    <tr><td class="num">5%未満</td><td>低い、株主資本を活かせていない</td></tr>
+    <tr><td class="num">5〜10%</td><td>標準（日本企業の平均）</td></tr>
+    <tr><td class="num">10〜15%</td><td>良好</td></tr>
+    <tr><td class="num">15%超</td><td>優秀（米国企業の平均）</td></tr>
+    <tr><td class="num">20%超</td><td>超優秀（コカ・コーラ水準）</td></tr>
+  </tbody>
+</table>
+
+<h5>デュポン分析：ROEの分解</h5>
+<code class="formula">ROE ＝ 売上高利益率 × 総資産回転率 × 財務レバレッジ</code>
+<p>
+  ROEを上げる方法は3つ：①利益率を上げる（健全）、②資産を効率的に使う（健全）、③借金を増やす（不健全な場合あり）。<strong>ROE 20%でも、自己資本比率10%（借金まみれ）で達成しているなら危険</strong>。
+</p>
+
+<h4 class="subsection-title">④ 配当利回り・配当性向</h4>
+<code class="formula">配当利回り ＝ 1株配当 ÷ 株価 × 100 (%)</code>
+<code class="formula">配当性向 ＝ 配当額 ÷ 当期純利益 × 100 (%)</code>
+
+<table>
+  <thead><tr><th class="num">利回り</th><th>解釈</th></tr></thead>
+  <tbody>
+    <tr><td class="num">2〜3%</td><td>標準</td></tr>
+    <tr><td class="num">3〜4%</td><td>高配当</td></tr>
+    <tr><td class="num">7%超</td><td><strong>罠の可能性大</strong>（業績悪化で減配リスク）</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">投資スタイル別の指標の優先度</h4>
+
+<table>
+  <thead><tr><th>スタイル</th><th>最重視</th><th>次点</th></tr></thead>
+  <tbody>
+    <tr><td>バリュー投資</td><td>PBR・PER（低い）</td><td>自己資本比率、配当利回り</td></tr>
+    <tr><td>クオリティ投資</td><td>ROE・ROA（高い）</td><td>営業利益率、自己資本比率</td></tr>
+    <tr><td>グロース投資</td><td>EPS成長率・売上成長率</td><td>ROE、PER（高くてもOK）</td></tr>
+    <tr><td>高配当投資</td><td>配当利回り・配当性向</td><td>連続増配年数、自己資本比率</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warning">
+  <div class="callout-title">単独指標の罠（よくある失敗）</div>
+  <table style="margin-top: 8px;">
+    <thead><tr><th>指標単独</th><th>起こりがちな失敗</th></tr></thead>
+    <tbody>
+      <tr><td>PER低いだけ</td><td>バリュートラップ（万年割安）</td></tr>
+      <tr><td>PBR低いだけ</td><td>ROE低くて永遠に評価されない</td></tr>
+      <tr><td>配当利回り高いだけ</td><td>来期減配で株価暴落</td></tr>
+      <tr><td>ROE高いだけ</td><td>借金まみれで実は危険</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<!-- 2-3 -->
+<section id="p2-3">
+<h3 class="section-title">2-3　ビジネスモデルと競争優位性(Moat)</h3>
+
+<p>
+  バフェットが投資判断の<strong>最重要事項</strong>としているテーマ。指標は過去の結果、Moat（堀）は<em>未来の結果を予測する根拠</em>になります。
+</p>
+
+<h4 class="subsection-title">Moatの5つの源泉</h4>
+
+<h5>① 無形資産（Intangible Assets）</h5>
+<p>ブランド・特許・規制ライセンスなど。コカ・コーラのブランド力、製薬会社の特許、JRの規制ライセンスなどが例です。</p>
+
+<h5>② スイッチングコスト（Switching Costs）</h5>
+<p>顧客が他社製品に乗り換える時のコスト・手間が高い。Microsoft Office、Salesforce、銀行口座などが例です。</p>
+
+<h5>③ ネットワーク効果（Network Effect）</h5>
+<p>利用者が増えるほど、サービスの価値が上がる。VISA・Mastercard、Meta、メルカリなどが例です。最強のMoatの一つ。</p>
+
+<h5>④ コスト優位性（Cost Advantages）</h5>
+<p>同じ商品をライバルより安く作れる。Amazon、ニトリ、トヨタ、信越化学などが例です。</p>
+
+<h5>⑤ 効率的な規模（Efficient Scale）</h5>
+<p>市場が小さく、1〜2社しか採算が取れないため、新規参入の動機が乏しい。地方鉄道、ニッチな化学品などが例です。</p>
+
+<h4 class="subsection-title">Moatを見抜く5つの質問</h4>
+
+<ol>
+  <li><strong>営業利益率が高いか? 10年間維持できているか?</strong></li>
+  <li><strong>顧客は「この会社じゃないとダメな理由」を持っているか?</strong></li>
+  <li><strong>ライバルが同じことをしようとしたら、何が必要か?</strong></li>
+  <li><strong>値上げできるか?</strong></li>
+  <li><strong>10年前のライバルは今どうなっているか?</strong></li>
+</ol>
+
+<div class="two-col">
+  <div class="callout warning">
+    <div class="callout-title">儲かりにくい業界</div>
+    <ul>
+      <li>航空・鉄鋼・化学（汎用品）</li>
+      <li>小売（百貨店・スーパー）</li>
+      <li>建設・ゼネコン</li>
+    </ul>
+  </div>
+  <div class="callout success">
+    <div class="callout-title">儲かりやすい業界</div>
+    <ul>
+      <li>ソフトウェア・SaaS（粗利80%超）</li>
+      <li>医薬品（特許品、粗利70%超）</li>
+      <li>半導体製造装置</li>
+      <li>クレジットカード決済ネットワーク</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- 2-4 -->
+<section id="p2-4">
+<h3 class="section-title">2-4　バリュエーション（企業価値評価）</h3>
+
+<p>
+  「いくらで買うべきか」を判断する技術。<em>良い企業を高値で買えば負ける</em>ので、最後の関門になります。
+</p>
+
+<h4 class="subsection-title">① DCF法（Discounted Cash Flow）</h4>
+<code class="formula">企業価値 ≈ FCF × (1 + 成長率) ÷ (割引率 − 成長率)</code>
+
+<div class="callout warning">
+  <div class="callout-title">DCFの本音</div>
+  <p><strong>DCFは「答えを出す道具」ではなく「思考を整理する道具」</strong>として使うのが正解です。仮定次第で何でも答えが出ます。</p>
+</div>
+
+<h4 class="subsection-title">② 相対評価（実戦で最も使う）</h4>
+
+<h5>PEGレシオ（成長を加味したPER）</h5>
+<code class="formula">PEG ＝ PER ÷ EPS成長率 (%)</code>
+<ul>
+  <li>1未満：割安　　1〜2：適正　　2超：割高</li>
+</ul>
+
+<h5>EV/EBITDA（企業価値倍率）</h5>
+<code class="formula">EV ＝ 時価総額 ＋ 有利子負債 − 現金</code>
+<ul>
+  <li>5倍以下：割安　　5〜10倍：標準　　10倍超：割高（ただし高成長企業はあり得る）</li>
+</ul>
+
+<h4 class="subsection-title">バフェットの「Margin of Safety（安全マージン）」</h4>
+
+<blockquote>
+  本質的価値の70〜80%以下で買う
+</blockquote>
+
+<div class="callout principle">
+  <div class="callout-title">プロの感覚</div>
+  <p>「適正価格で買う」は素人。「<strong>適正価格より十分安く買う</strong>」がプロ。</p>
+</div>
+
+<div class="checklist">
+  <div class="checklist-title">バリュエーションのチェックリスト</div>
+  <div class="checklist-item">PER：同業他社平均と比較したか? 過去レンジと比較したか?</div>
+  <div class="checklist-item">PBR×ROE：割安かつ優良か?</div>
+  <div class="checklist-item">EV/EBITDA：借入の影響を含めて妥当か?</div>
+  <div class="checklist-item">簡易DCFで本質的価値の目安を出したか?</div>
+  <div class="checklist-item">安全マージンを20〜30%取った買値を設定したか?</div>
+  <div class="checklist-item">「今買う必要があるか」を冷静に判断したか?</div>
+</div>
+</section>
+
+<!-- ========================================
+     PHASE 3
+======================================== -->
+<h2 class="phase-title" id="phase3">Phase 3 ─ 4つの投資スタイル</h2>
+<div class="phase-meta">Investment Styles · 自分の戦略を組み立てる</div>
+
+<p class="lead">
+  Phase 3では、長い投資の歴史で確立された4つのスタイルを学び、最後に自分のポートフォリオに統合します。どれか一つを選ぶのではなく、<em>使い分け</em>が王道です。
+</p>
+
+<!-- 3-1 -->
+<section id="p3-1">
+<h3 class="section-title">3-1　バリュー投資</h3>
+
+<blockquote>
+  市場は短期的には投票機、長期的には計量機
+  <span class="attribution">ベンジャミン・グレアム</span>
+</blockquote>
+
+<blockquote>
+  素晴らしい企業を妥当な価格で買う方が、妥当な企業を素晴らしい価格で買うよりはるかに良い
+  <span class="attribution">ウォーレン・バフェット</span>
+</blockquote>
+
+<h4 class="subsection-title">バリュー投資の実戦フィルター</h4>
+
+<div class="checklist">
+  <div class="checklist-title">バリュー投資のスクリーニング基準</div>
+  <div class="checklist-item">PER 15倍以下</div>
+  <div class="checklist-item">PBR 1.5倍以下</div>
+  <div class="checklist-item">自己資本比率 50%以上</div>
+  <div class="checklist-item">ROE 10%以上（5年以上維持）</div>
+  <div class="checklist-item">配当利回り 2%以上</div>
+  <div class="checklist-item">過去10年で営業赤字なし</div>
+  <div class="checklist-item">Moatの源泉が特定できる</div>
+</div>
+
+<h4 class="subsection-title">最大の罠：バリュートラップ</h4>
+
+<div class="callout principle">
+  <div class="callout-title">原則</div>
+  <p>「<strong>割安株</strong>」と「安いだけの株」は違う。低PBRでも、ROE安定 ＝ Moatの数値的証拠であり、低ROE企業のPBRが低いのは数学的に必然です。</p>
+</div>
+</section>
+
+<!-- 3-2 -->
+<section id="p3-2">
+<h3 class="section-title">3-2　グロース投資</h3>
+
+<blockquote>
+  身の回りで使っている製品・サービスの会社こそ、最大の投資チャンス
+  <span class="attribution">ピーター・リンチ</span>
+</blockquote>
+
+<h4 class="subsection-title">現代のグロース投資（SaaS型企業）</h4>
+
+<table>
+  <thead><tr><th>指標</th><th>意味と目安</th></tr></thead>
+  <tbody>
+    <tr><td><strong>NRR</strong></td><td>既存顧客収益維持率。100%以上＝解約なし、120%超＝優秀、130%超＝世界トップ</td></tr>
+    <tr><td><strong>Rule of 40</strong></td><td>成長率＋利益率が40%以上か</td></tr>
+    <tr><td><strong>EV/Sales</strong></td><td>売上倍率（赤字でも比較可能）</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">買う前に必ず書く：3シナリオ</h4>
+
+<table>
+  <thead><tr><th>シナリオ</th><th>5年後の業績</th><th>株価</th></tr></thead>
+  <tbody>
+    <tr><td><strong>強気</strong></td><td>成長率を維持、利益率10〜15%</td><td>3〜4倍</td></tr>
+    <tr><td><strong>中立</strong></td><td>成長率が鈍化、かろうじて黒字化</td><td>1.5〜2倍</td></tr>
+    <tr><td><strong>弱気</strong></td><td>成長率が10%以下に鈍化</td><td><strong>-50%</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="callout principle">
+  <div class="callout-title">原則</div>
+  <p>グロース投資は「買う時の決意」より<strong>「売る時のルール」が重要</strong>。撤退条件を明確にしないグロース投資は、ただのギャンブルになります。</p>
+</div>
+</section>
+
+<!-- 3-3 -->
+<section id="p3-3">
+<h3 class="section-title">3-3　高配当・インカム投資</h3>
+
+<h4 class="subsection-title">連続増配の称号</h4>
+
+<table>
+  <thead><tr><th>称号</th><th>条件</th><th>例</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Dividend Kings</strong></td><td>50年以上連続増配</td><td>コカ・コーラ、P&amp;G</td></tr>
+    <tr><td><strong>Dividend Aristocrats</strong></td><td>25年以上連続増配</td><td>S&amp;P500構成銘柄から</td></tr>
+    <tr><td><strong>Dividend Achievers</strong></td><td>10年以上連続増配</td><td>米国の優良企業多数</td></tr>
+  </tbody>
+</table>
+
+<p>日本：<strong>花王が35年以上連続増配で日本最長</strong>。KDDI、信越化学、東京エレクトロンなどが20年超。</p>
+
+<div class="callout principle">
+  <div class="callout-title">配当成長の遅効性の魔法</div>
+  <p>増配株を10年持つと、取得時利回りが2倍以上になることがあります。<strong>今の3%は将来の8%</strong>になり得る。これがインカム投資の核心です。</p>
+</div>
+
+<div class="callout warning">
+  <div class="callout-title">罠：高利回り銘柄の落とし穴</div>
+  <p>株価が下がると、利回りは見かけ上上がる。<strong>「高利回り＝割安」ではなく、「市場が減配を予想している」ケース</strong>が多い。利回り急上昇は警戒シグナル。</p>
+</div>
+</section>
+
+<!-- 3-4 -->
+<section id="p3-4">
+<h3 class="section-title">3-4　インデックス投資</h3>
+
+<blockquote>
+  干し草の山から針を探すな。干し草の山ごと買え
+  <span class="attribution">ジョン・ボーグル</span>
+</blockquote>
+
+<p>
+  <strong>アクティブファンドの80〜90%は、長期で市場平均（インデックス）に負ける</strong>という実証データがあります。
+</p>
+
+<h4 class="subsection-title">主要インデックスと代表商品</h4>
+
+<table>
+  <thead><tr><th>指数</th><th>内容</th><th>代表商品</th></tr></thead>
+  <tbody>
+    <tr><td><strong>S&amp;P500</strong></td><td>米国代表的500社、過去30年の年率約10%</td><td>VOO、eMAXIS S&amp;P500</td></tr>
+    <tr><td>全世界株式</td><td>世界中の株式約3,000〜9,000社</td><td>eMAXIS Slim 全世界株式（オール・カントリー）</td></tr>
+    <tr><td>TOPIX</td><td>東証プライム上場ほぼ全社</td><td>1306（ETF）</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">税制優遇制度（日本）</h4>
+
+<h5>新NISA（2024年〜）</h5>
+<ul>
+  <li>年間合計360万円（つみたて120万＋成長240万）、生涯1,800万円</li>
+  <li><strong>夫婦で生涯3,600万円</strong>が非課税</li>
+  <li>30年で<strong>運用結果が15〜20%変わる</strong>ほどのインパクト</li>
+</ul>
+
+<blockquote>
+  私が死んだら、妻の遺産の90%をS&amp;P500の低コストインデックスファンドに投資し、10%を国債に置け
+  <span class="attribution">ウォーレン・バフェット</span>
+</blockquote>
+</section>
+
+<!-- 3-5 -->
+<section id="p3-5">
+<h3 class="section-title">3-5　4スタイルの統合戦略</h3>
+
+<table>
+  <thead><tr><th>スタイル</th><th>特徴</th><th>ポートフォリオの枠</th></tr></thead>
+  <tbody>
+    <tr><td>インデックス投資</td><td>市場全体・自動・低コスト</td><td>コアの土台（70〜80%）</td></tr>
+    <tr><td>バリュー投資</td><td>割安優良株・長期保有</td><td>サテライト（5〜10%）</td></tr>
+    <tr><td>グロース投資</td><td>高成長・高リスク</td><td>サテライト（5〜10%）</td></tr>
+    <tr><td>インカム投資</td><td>配当・キャッシュフロー</td><td>コアの一部（10〜15%）</td></tr>
+  </tbody>
+</table>
+
+<div class="callout principle">
+  <div class="callout-title">原則</div>
+  <p>たとえアクティブ部分（サテライト10%）で負けても、<strong>コアの80%が市場成長を取ってくれる</strong>。これが個人投資家の最も合理的な戦略です。</p>
+</div>
+</section>
+
+<!-- ========================================
+     PHASE 4
+======================================== -->
+<h2 class="phase-title" id="phase4">Phase 4 ─ 実戦と運用</h2>
+<div class="phase-meta">Execution · 20年続けるための仕組み</div>
+
+<p class="lead">
+  Phase 4は<strong>最も重要</strong>。投資で失敗する人の95%は、戦略ではなく実戦の運用でつまずいています。バリュー投資もグロース投資もインデックス投資も、メンタルが崩れた瞬間に全部水の泡。ここで「20年続けられる仕組み」を作ります。
+</p>
+
+<!-- 4-1 -->
+<section id="p4-1">
+<h3 class="section-title">4-1　テクニカル分析の基礎（最低限）</h3>
+
+<div class="callout principle">
+  <div class="callout-title">スタンス</div>
+  <ul style="margin: 0;">
+    <li>ファンダメンタルズで「<strong>何を買うか</strong>」を決める</li>
+    <li>テクニカルで「<strong>いつ買うか</strong>」を補助的に判断する</li>
+  </ul>
+</div>
+
+<h4 class="subsection-title">中長期投資に必要な最低限</h4>
+
+<ul>
+  <li><strong>200日移動平均線</strong>：上向きで株価がその上にあるか（長期トレンド確認）</li>
+  <li><strong>RSI</strong>：30以下で絶好の買い場、70以上で過熱気味</li>
+  <li><strong>出来高</strong>：急増時はその理由を調べる</li>
+</ul>
+
+<p>
+  これ以上の深入りは中長期投資には不要。テクニカルは「タイミングをやや改善するツール」であり、それ以上の役割を期待すると本来の長期投資から逸脱します。
+</p>
+</section>
+
+<!-- 4-2 -->
+<section id="p4-2">
+<h3 class="section-title">4-2　エントリーとエグジット</h3>
+
+<blockquote>
+  「いつ買うか」より「いつ売るか」が10倍難しい
+</blockquote>
+
+<h4 class="subsection-title">売るべき4つの状況</h4>
+
+<ol>
+  <li><strong>ファンダメンタルズが崩れた時</strong>（最重要）：Moatが消失、経営者の質低下、業界構造の変化</li>
+  <li><strong>明確な割高に達した時</strong>：PERが歴史的レンジの上限を超えた</li>
+  <li><strong>ポートフォリオ調整（リバランス）</strong>：特定銘柄が全体の30%を超えた</li>
+  <li><strong>個人のライフイベント</strong>：住宅購入、教育費など現金化が必要な時</li>
+</ol>
+
+<h4 class="subsection-title">売ってはいけない4つの状況</h4>
+<div class="callout warning">
+  <ol style="margin: 0;">
+    <li><strong>株価が下がったから</strong></li>
+    <li><strong>SNSやニュースで悪い話を聞いたから</strong></li>
+    <li><strong>短期的に利確したくなったから</strong>（早すぎる利確は最大の機会損失）</li>
+    <li><strong>退屈になったから</strong>（売買を繰り返すと税金と手数料で複利が削られる）</li>
+  </ol>
+</div>
+</section>
+
+<!-- 4-3 -->
+<section id="p4-3">
+<h3 class="section-title">4-3　行動経済学とメンタル</h3>
+
+<p>
+  Phase 4の<strong>最大の山場</strong>。「人間の脳は投資に向いていない」という事実をベースに、自分の脳と戦う技術を扱います。
+</p>
+
+<h4 class="subsection-title">投資で致命的な10の認知バイアス</h4>
+
+<table>
+  <thead><tr><th>バイアス</th><th>内容</th><th>対策</th></tr></thead>
+  <tbody>
+    <tr><td><strong>損失回避</strong></td><td>損失を得の2倍嫌う。早すぎる利確と塩漬けを生む</td><td>売却条件を事前に文書化</td></tr>
+    <tr><td><strong>確証バイアス</strong></td><td>自分の意見を支持する情報ばかり集める</td><td>「売る理由」も買う前に書き出す</td></tr>
+    <tr><td><strong>アンカリング</strong></td><td>買値に判断が引っ張られる</td><td>「今、新規で買うか?」を判断基準に</td></tr>
+    <tr><td><strong>群衆心理</strong></td><td>みんなと同じ行動を取りたくなる</td><td>SNS話題銘柄は基本避ける</td></tr>
+    <tr><td><strong>直近性バイアス</strong></td><td>最近の出来事を将来も続くと考える</td><td>長期チャート（30年以上）を見る</td></tr>
+    <tr><td><strong>行動バイアス</strong></td><td>何もしないより、何かした方が良いと感じる</td><td>「何もしない」を積極的な選択肢として認める</td></tr>
+    <tr><td><strong>埋没コスト効果</strong></td><td>既に投じたコストに固執する</td><td>過去の投資額は無視する</td></tr>
+  </tbody>
+</table>
+
+<blockquote>
+  投資の鉄則は、第一に損をしないこと。第二は、第一の鉄則を忘れないこと
+  <span class="attribution">チャーリー・マンガー</span>
+</blockquote>
+
+<blockquote>
+  金持ちは、ただ座っているだけだった
+  <span class="attribution">チャーリー・マンガー</span>
+</blockquote>
+
+<div class="callout principle">
+  <div class="callout-title">究極の原則</div>
+  <p>長期投資の本質は<strong>「持ち続けること」</strong>。それを邪魔するのが脳のバイアス。バイアスに勝つ最強の方法は、<em>触らない</em>。</p>
+</div>
+</section>
+
+<!-- 4-4 -->
+<section id="p4-4">
+<h3 class="section-title">4-4　ポートフォリオ運用（四半期サイクル）</h3>
+
+<h4 class="subsection-title">年間カレンダー</h4>
+
+<table>
+  <thead><tr><th>月</th><th>アクション</th></tr></thead>
+  <tbody>
+    <tr><td>1月</td><td>Q4振り返り＋年初の方針確認＋NISA枠計画</td></tr>
+    <tr><td>4月</td><td>Q1振り返り＋春の決算チェック</td></tr>
+    <tr><td>7月</td><td>Q2振り返り＋半期レビュー</td></tr>
+    <tr><td>10月</td><td>Q3振り返り＋損益通算・損切り検討</td></tr>
+    <tr><td>12月</td><td>年末リバランス、NISA枠確認</td></tr>
+    <tr><td>毎月</td><td>自動積立は継続</td></tr>
+    <tr><td>それ以外</td><td><strong>触らない</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="callout principle">
+  <div class="callout-title">「何もしない期間」の重要性</div>
+  <p>中長期投資の本質は<strong>積立は自動・保有は放置・四半期ごとのリバランス・決算期の確認</strong>。このシンプルさが長期で勝つ秘訣。<em>忙しく動く投資家ほど負ける</em>。</p>
+</div>
+</section>
+
+<!-- ========================================
+     APPENDIX
+======================================== -->
+<h2 class="phase-title" id="appendix">付録 ─ 実戦資料</h2>
+<div class="phase-meta">Appendix · 実際に運用するための資料</div>
+
+<!-- IPS -->
+<section id="appendix-ips">
+<h3 class="section-title">IPS完成版（投資方針書）</h3>
+
+<div class="callout">
+  <div class="callout-title">投資家プロファイル</div>
+  <ul style="margin: 0;">
+    <li>年齢：30歳、夫婦、2年後に第一子予定</li>
+    <li>現在の総資産：約2,140万円</li>
+    <li>投資比率：約75%（既に積極型）</li>
+    <li>投資経験：5年程度</li>
+  </ul>
+</div>
+
+<h4 class="subsection-title">1. 投資目的</h4>
+<ul>
+  <li><strong>メイン</strong>：45歳までに金融資産1.5億円を達成し、FIREの選択肢を持つ</li>
+  <li><strong>ストレッチ</strong>：50歳までに2億円</li>
+  <li><strong>長期</strong>：60歳時点で3〜4億円</li>
+</ul>
+
+<h4 class="subsection-title">4. アセットアロケーション</h4>
+
+<table>
+  <thead><tr><th>資産</th><th class="num">配分</th><th>役割</th></tr></thead>
+  <tbody>
+    <tr><td>米国株</td><td class="num">30%</td><td>世界の中心、成長エンジン</td></tr>
+    <tr><td>日本株</td><td class="num">20%</td><td>母国・情報入手しやすい</td></tr>
+    <tr><td>新興国株</td><td class="num">10%</td><td>高成長機会</td></tr>
+    <tr><td>国債</td><td class="num">20%</td><td>暴落時のクッション</td></tr>
+    <tr><td>金</td><td class="num">10%</td><td>インフレ・危機の保険</td></tr>
+    <tr><td>現金</td><td class="num">10%</td><td>暴落時の買い増し弾薬</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">7. やらないことリスト</h4>
+
+<div class="callout warning">
+  <ul style="margin: 0;">
+    <li>短期トレード（デイトレ・スイング）</li>
+    <li>レバレッジ・信用取引</li>
+    <li>SNS・雑誌で話題の銘柄への飛びつき買い</li>
+    <li>暴落時のパニック売り</li>
+    <li>株価チェックを毎日する</li>
+    <li>一つのシナリオに賭ける投資</li>
+  </ul>
+</div>
+
+<!-- 暴落時メッセージ -->
+<div style="background: linear-gradient(180deg, #fdf9ee, #fbf2dc); border: 2px solid #b08940; border-radius: 8px; padding: 32px 40px; margin: 48px 0; text-align: center;">
+  <p style="font-family: var(--serif); font-size: 13px; color: #8b6c2c; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 20px;">A LETTER TO MY FUTURE SELF</p>
+  <h4 style="font-family: var(--serif); font-size: 22px; color: var(--accent); margin: 0 0 24px; font-weight: 700;">暴落時の自分へのメッセージ</h4>
+  <div style="font-family: var(--serif); font-size: 16.5px; line-height: 2; text-align: left; color: var(--text);">
+    <p>今あなたが見ている評価損は、20年後には誤差です。</p>
+    <p>あなたは過去のデータを見て、暴落も含めてこのポートフォリオを選びました。</p>
+    <p><strong>売らないこと。むしろ現金で買い増すこと。</strong></p>
+    <p>過去の冷静なあなたが、今のあなたを信じています。</p>
+    <p style="margin-top: 24px; font-size: 14px; color: var(--text-muted);">リーマンショック後の10年でS&amp;P500は約4倍に。<br>コロナショック後の1年半で約2倍に。<br>「みんなが恐怖している時」が最大のチャンスでした。</p>
+    <p style="margin-top: 24px;">20年後、目標達成しているあなたを想像してください。<br>今のあなたが、20年後のあなたを救う準備をしました。</p>
+  </div>
+</div>
+</section>
+
+<!-- Simulation -->
+<section id="appendix-simulation">
+<h3 class="section-title">資産シミュレーション</h3>
+
+<h4 class="subsection-title">目標額の到達時期</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>目標</th>
+      <th class="num">年利 5%</th>
+      <th class="num">年利 6%（中央値）</th>
+      <th class="num">年利 7%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1億円</td><td class="num">41歳</td><td class="num"><strong>40歳</strong></td><td class="num">39歳</td></tr>
+    <tr><td>1.5億円</td><td class="num">46歳</td><td class="num"><strong>45歳</strong></td><td class="num">44歳</td></tr>
+    <tr><td>2億円</td><td class="num">50歳</td><td class="num"><strong>48歳</strong></td><td class="num">47歳</td></tr>
+    <tr><td>3億円</td><td class="num">56歳</td><td class="num"><strong>54歳</strong></td><td class="num">52歳</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">節目年齢の資産</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>年齢</th>
+      <th class="num">年利 5%</th>
+      <th class="num">年利 6%</th>
+      <th class="num">年利 7%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>40歳</td><td class="num">8,900万</td><td class="num"><strong>1億円</strong></td><td class="num">1.12億</td></tr>
+    <tr><td>45歳</td><td class="num">1.35億</td><td class="num"><strong>1.5億</strong></td><td class="num">1.72億</td></tr>
+    <tr><td>50歳</td><td class="num">1.97億</td><td class="num"><strong>2.26億</strong></td><td class="num">2.61億</td></tr>
+    <tr><td>60歳</td><td class="num">3.82億</td><td class="num"><strong>4.70億</strong></td><td class="num">5.82億</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- Glossary -->
+<section id="appendix-glossary">
+<h3 class="section-title">用語集（クイックリファレンス）</h3>
+
+<h4 class="subsection-title">財務指標</h4>
+<table>
+  <thead><tr><th>用語</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td><strong>PER</strong></td><td>株価収益率 = 株価 ÷ EPS。何年分の利益で買えるか</td></tr>
+    <tr><td><strong>PBR</strong></td><td>株価純資産倍率 = 株価 ÷ BPS。解散価値の何倍か</td></tr>
+    <tr><td><strong>ROE</strong></td><td>自己資本利益率 = 純利益 ÷ 純資産。株主資本の効率</td></tr>
+    <tr><td><strong>ROA</strong></td><td>総資産利益率 = 純利益 ÷ 総資産。資産全体の効率</td></tr>
+    <tr><td><strong>PEG</strong></td><td>PER ÷ EPS成長率。1未満で割安</td></tr>
+    <tr><td><strong>EV/EBITDA</strong></td><td>企業価値 ÷ 償却前営業利益。M&amp;A標準指標</td></tr>
+    <tr><td><strong>FCF</strong></td><td>フリーキャッシュフロー = 営業CF − 投資CF</td></tr>
+    <tr><td><strong>自己資本比率</strong></td><td>純資産 ÷ 総資産。40%以上で健全</td></tr>
+    <tr><td><strong>配当性向</strong></td><td>配当 ÷ 純利益。30〜50%が健全</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">投資概念</h4>
+<table>
+  <thead><tr><th>用語</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Moat</strong></td><td>競争優位性（堀）。Wide / Narrow / Noneで評価</td></tr>
+    <tr><td><strong>Margin of Safety</strong></td><td>安全マージン。本質的価値の70〜80%以下で買う</td></tr>
+    <tr><td><strong>DCF</strong></td><td>割引キャッシュフロー法。理論的企業価値</td></tr>
+    <tr><td><strong>シャープレシオ</strong></td><td>リスクあたりリターンの効率指標</td></tr>
+    <tr><td><strong>最大ドローダウン (MDD)</strong></td><td>ピークからの最大下落幅</td></tr>
+    <tr><td><strong>NRR</strong></td><td>既存顧客収益維持率。SaaSの重要指標、120%超で優秀</td></tr>
+    <tr><td><strong>テンバガー</strong></td><td>10倍株。リンチが普及させた用語</td></tr>
+    <tr><td><strong>4%ルール</strong></td><td>FIRE後、年4%取り崩しで資産維持</td></tr>
+    <tr><td><strong>コア・サテライト戦略</strong></td><td>コア(安定)＋サテライト(攻め)の2層構成</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">認知バイアス</h4>
+<table>
+  <thead><tr><th>バイアス</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>損失回避</td><td>損失を得の2倍嫌う。早すぎる利確と塩漬けを生む</td></tr>
+    <tr><td>確証バイアス</td><td>自分の意見を支持する情報ばかり集める</td></tr>
+    <tr><td>アンカリング</td><td>最初の数字（買値）に判断が引っ張られる</td></tr>
+    <tr><td>群衆心理</td><td>みんなと同じ行動を取りたくなる</td></tr>
+    <tr><td>直近性バイアス</td><td>最近の出来事を将来も続くと考える</td></tr>
+    <tr><td>行動バイアス</td><td>何もしないより、何かした方が良いと感じる</td></tr>
+    <tr><td>埋没コスト効果</td><td>既に投じたコストに固執する</td></tr>
+  </tbody>
+</table>
+
+<h4 class="subsection-title">投資の巨人</h4>
+<table>
+  <thead><tr><th>人物</th><th>貢献</th></tr></thead>
+  <tbody>
+    <tr><td>ベンジャミン・グレアム</td><td>バリュー投資の父。Mr. Marketの比喩、安全マージン</td></tr>
+    <tr><td>ウォーレン・バフェット</td><td>グレアム＋フィッシャー流。Wide Moat × 安全マージン</td></tr>
+    <tr><td>チャーリー・マンガー</td><td>バフェットの相棒。「金持ちはただ座っていた」</td></tr>
+    <tr><td>フィリップ・フィッシャー</td><td>クオリティ投資の父。Scuttlebutt法</td></tr>
+    <tr><td>ピーター・リンチ</td><td>身近な企業から探す。6カテゴリ分類、PEGレシオ</td></tr>
+    <tr><td>ジョン・ボーグル</td><td>インデックス投資の父。バンガード創業</td></tr>
+    <tr><td>ユージン・ファーマ</td><td>効率的市場仮説。2013年ノーベル経済学賞</td></tr>
+    <tr><td>ダニエル・カーネマン</td><td>プロスペクト理論。2002年ノーベル経済学賞</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- Final -->
+<section id="closing">
+<h3 class="section-title">最後に</h3>
+
+<blockquote style="font-size: 19px; padding: 28px 36px;">
+  勝てる人は、知識がある人ではない。<br><strong>続けられる人</strong>である。
+</blockquote>
+
+<p>
+  あなたはこのガイドを読み終えた時点で、投資知識の上位5%に入っています。あとは<strong>20年間続けるだけ</strong>。
+</p>
+
+<p>
+  20年後、目標達成しているあなたを想像してください。<br>
+  今のあなたが、20年後のあなたを救う準備をしました。
+</p>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>中長期株式投資 学習ガイド</p>
+  <p>Generated from a coaching conversation · 2026</p>
+  <p style="margin-top: 16px; font-family: var(--serif); font-style: italic;">"Be fearful when others are greedy, and greedy when others are fearful."</p>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
